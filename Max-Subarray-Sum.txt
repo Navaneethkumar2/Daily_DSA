@@ -1,0 +1,82 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    public static void MaximumSubarraySum(int n , int[] a){
+        
+        
+        int len = a.length;
+        
+        
+        int start =0;
+        
+        int mx = Integer.MIN_VALUE;
+        
+        int end=0;
+        
+        int sum=0;
+        
+        int mxlensum = Integer.MIN_VALUE;
+        
+        while(end<len){
+            
+            
+        int x = a[end];
+        
+        System.out.print(x+" ");
+        
+        sum = sum+x;
+        
+        mx = Math.max(mx,sum);
+
+
+        if(len-1==end){
+            
+           mxlensum = Math.max(mxlensum,end-start+1);
+
+            
+            end = start;
+            
+
+            start++;
+            System.out.println();
+
+            sum=0;
+            
+        }
+
+        
+        end++;
+        
+        
+        
+            
+        }
+        
+        System.out.println(mx+"<>"+mxlensum);
+        
+        
+    }
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		 
+		 
+		 Scanner sc = new Scanner(System.in);
+		 
+		 int n = sc.nextInt();
+		 
+		 int[] a = new int[n];
+		 
+		 
+		 for(int i=0;i<n;i++){
+		     
+		     a[i]= sc.nextInt();
+		 }
+		 
+		 
+		 MaximumSubarraySum(n,a);
+
+	}
+}
