@@ -1,0 +1,52 @@
+class Solution {
+    public int[] findMissingAndRepeatedValues(int[][] grid) {
+
+        int r = grid.length;
+        int c = grid.length;
+
+        ArrayList<Integer> li = new ArrayList<>();
+        HashMap<Integer,Integer> mp = new HashMap<>();
+        int Asum=0;
+        int sum=0;
+        for(int i=0;i<r;i++){
+             for(int j=0;j<c;j++){   
+             System.out.print(grid[i][j]);
+             int x = grid[i][j];
+
+             mp.put(x,mp.getOrDefault(x,0)+1);   
+             }
+             System.out.println();
+        }
+        for(int x:mp.keySet()){
+
+            if(mp.get(x)>1){
+                li.add(x);
+            }else{
+                sum =sum+x;
+            }
+        }
+      sum = sum+li.get(0);
+        
+         int mul = r*c;
+         System.out.println(mul);
+
+        Asum = ((mul)*(mul+1))/2;
+        int Rsum = Math.abs(Asum-sum);
+        li.add(Rsum);
+        int[] a = new int[li.size()];
+        for(int i=0;i<li.size();i++){
+             a[i] = li.get(i);
+        }
+        return a;
+    }
+
+
+
+-----------------------------------------------------------------------------------------
+OUTPUT:
+
+Input: grid = [[9,1,7],[8,9,2],[3,4,6]]
+Output: [9,5]
+Explanation: Number 9 is repeated and number 5 is missing so the answer is [9,5].
+ 
+}
