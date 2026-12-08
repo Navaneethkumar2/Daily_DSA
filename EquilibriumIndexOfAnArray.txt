@@ -1,0 +1,109 @@
+equilibrium index of an array:
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    
+    public static int prefexSum(int[] a,int k){
+        
+        
+        int sum=0;
+        
+        for(int i=0;i<k;i++){
+            
+            sum = sum+a[i];
+            
+        }
+        return sum;
+    }
+    
+     public static int sufixSum(int[] a, int k){
+        
+        
+        int sum=0;
+        
+        for(int i=k+1;i<a.length;i++){
+            
+            sum = sum+a[i];
+            
+        }
+        return sum;
+    }
+    
+    public static int EquilibriumIndex(int n, int[] a){
+        
+        
+        int len = a.length;
+        
+     
+        int left=0;
+        
+        int right=0;
+        
+          
+            int sumL=0;
+            int sumR=0;
+        
+        
+        for(int mid=0;mid<len;mid++){
+            
+                 
+                int p= prefexSum(a,mid);
+                
+                int s= sufixSum(a,mid);
+                
+                
+                if(p==s){
+                    return a[mid];
+                }
+            
+            
+        }
+        
+        
+        return -1;
+        
+        
+        
+     
+        
+        
+        
+        
+    }
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		
+		Scanner sc = new Scanner(System.in);
+		
+		int n = sc.nextInt();
+		
+		int[] a = new int[n];
+		
+		for(int i=0;i<n;i++){
+		    a[i] = sc.nextInt();
+		}
+		
+		int res =EquilibriumIndex(n,a);
+		
+		System.out.println(res);
+
+	}
+}
+
+
+nums =
+[2,1,-1]
+Output
+0
+Expected
+0
+
+4
+1 2 0 3
+
+expected is :2 (pivot index) 1+2= 3(Left ==Right)
