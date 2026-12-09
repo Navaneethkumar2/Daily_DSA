@@ -1,0 +1,83 @@
+SubarraySumEqualsK:
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    
+    public static void SubarraySumEqualsK(int n,int k, int[] a){
+        
+      int len = a.length;
+      
+      int start=0;
+      
+      int end=0;
+      int count=0;
+      int sum=0;
+      
+      
+      while(end<len){
+          
+          
+          int x = a[end];
+          
+          sum = sum+x;
+          
+          if(sum==k){
+              count++;
+              
+          }
+          
+          if(end==len-1){
+              
+              sum=0;
+              end= start;
+              start++;
+          }
+          end++;
+          
+          
+      }
+      
+      System.out.println(count);
+      
+        
+        
+        
+        
+    }
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		
+		int n = sc.nextInt();
+		
+		int k = sc.nextInt();
+		
+		
+		int[] a = new int[n];
+		
+		
+		for(int i=0;i<n;i++){
+		    a[i]= sc.nextInt();
+		}
+		
+		SubarraySumEqualsK(n,k,a);
+
+	}
+}
+
+-----------------------------------------------------------------
+Example 1:
+
+Input: nums = [1,1,1], k = 2
+Output: 2
+Example 2:
+
+Input: nums = [1,2,3], k = 3
+Output: 2
+ 
