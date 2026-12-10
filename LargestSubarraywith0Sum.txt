@@ -1,0 +1,87 @@
+LargestSubarraywith0Sum
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    public static void LargestSubarraywith0Sum(int n , int[] a){
+        
+        int len = a.length;
+        
+        int start=0;
+        
+        int end=0;
+        
+        int sum=0;
+        
+        int mx = Integer.MIN_VALUE;
+        
+        int smx= mx;
+        
+        
+        while(end<len){
+            
+            
+            int x = a[end];
+            
+            sum = sum+x;
+            
+            if(sum==0){
+                
+                mx = Math.max(mx,end-start+1);
+                
+                
+            }
+            
+            if(end==len-1){
+                
+                
+                
+                end=start;
+                
+                start++;
+                
+                sum=0;
+                
+                
+                
+                
+            }
+            
+            end++;
+            
+            
+        }
+        
+        
+        
+        if(smx==mx) {
+            System.out.println(0);
+        }else{
+        System.out.println(mx);
+        }
+        
+        
+    }
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	     
+	     Scanner sc = new Scanner(System.in);
+	     
+	     
+	     int n = sc.nextInt();
+	     
+	     int[] a = new int[n];
+	     
+	     for(int i=0;i<n;i++){
+	         
+	         a[i]= sc.nextInt();
+	     }
+	     
+	     LargestSubarraywith0Sum(n,a);
+
+	}
+}
