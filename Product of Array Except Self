@@ -1,0 +1,92 @@
+Product of Array Except Self:
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    public static void suffixSum(int n, int[] a){
+        
+        
+        int len = a.length;
+        
+        
+         int[] pre = new int[len];
+         int[] suf = new int[len];
+        
+      
+        
+        pre[0] = a[0];
+        
+        for(int i=1;i<len;i++){
+            pre[i] = pre[i-1]*a[i];
+        
+            
+        }
+        
+        
+        for(int x:pre){
+            System.out.print(x+" ");
+        }
+        
+        
+        int smul=1;
+        
+        for(int j=len-1;j>=0;j--){
+            
+            smul = smul*a[j];
+            suf[j] =smul;
+        }
+        
+        System.out.println();
+        for(int x:suf){
+            
+            System.out.print(x+" ");
+        }
+        
+        
+        int[] res = new int[len];
+        
+        res[0] = suf[1];
+        
+        res[len-1]= pre[len-2];
+        
+        
+        for(int k=1;k<len-1;k++){
+            
+              res[k] = pre[k-1]*suf[k+1];
+            
+        }
+        
+        System.out.println();
+        
+        for(int x:res){
+            
+            System.out.print(x+" ");
+        }
+        
+        
+        
+        
+    }
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		
+		Scanner sc = new Scanner(System.in);
+		
+		int n = sc.nextInt();
+		
+		int[] a = new int[n];
+		
+		for(int i=0;i<n;i++){
+		    
+		    a[i]= sc.nextInt();
+		}
+		
+		suffixSum(n,a);
+		
+		
+
+	}
+}
