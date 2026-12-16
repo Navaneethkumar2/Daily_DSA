@@ -1,0 +1,111 @@
+
+MaxDifferenceBetweenTwoElements:
+
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    
+    public static void  MaxDifferenceBetweenTwoElements(int n, int[] a){
+        
+        
+        
+        int len = a.length;
+        
+        
+        // System.out.println(len);
+        
+        int mx = Integer.MIN_VALUE;
+        
+        int mn = Integer.MAX_VALUE;
+        
+        int z = mx;
+        
+        int[] res = new int[len];
+        
+        //res[0]= a[0];
+        
+        for(int i=0;i<n;i++){
+            
+            mn = Math.min(mn,a[i]);
+            if(mn<a[i]){
+                int sub = a[i]-mn;
+                
+                mx= Math.max(mx,sub);
+                
+            }
+            
+        }
+        
+        if(z==mx) return -1
+        return mx; 
+        
+        System.out.println(mx);
+      
+    }
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int[] a = new int[n];
+		for(int i=0;i<n;i++){ 
+		    a[i]= sc.nextInt();
+		}
+		MaxDifferenceBetweenTwoElements(n,a);
+
+	}
+}
+
+
+
+----------------------------------------------------------------------------------------------
+
+
+
+Method-2:
+
+
+class Solution {
+    public int maximumDifference(int[] nums) {
+        
+        int len = nums.length;      
+        int mx = Integer.MIN_VALUE;  
+        int mn = Integer.MAX_VALUE;
+        int z = mx;
+        
+        int[] res = new int[len];
+      
+        for(int i=0;i<len;i++){
+            
+            mn = Math.min(mn,nums[i]);
+            if(mn<nums[i]){
+                int sub = nums[i]-mn;    
+                mx= Math.max(mx,sub);     
+            }   
+        }
+        if(z==mx) return -1;
+        return mx;
+       
+    }
+}
+
+
+
+-------------------
+
+Example 2:
+
+Input: nums = [9,4,3,2]
+Output: -1
+Explanation:
+There is no i and j such that i < j and nums[i] < nums[j].
+Example 3:
+
+Input: nums = [1,5,2,10]
+Output: 9
+Explanation:
+The maximum difference occurs with i = 0 and j = 3, nums[j] - nums[i] = 10 - 1 = 9.
