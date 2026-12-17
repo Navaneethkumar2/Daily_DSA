@@ -1,0 +1,69 @@
+Difference between sums of elements at odd and even indices.
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		
+		Scanner sc = new Scanner(System.in);
+		
+		int n = sc.nextInt();
+		
+		int[] a = new int[n];
+		
+		for(int i=0;i<n;i++){
+		    
+		    a[i]= sc.nextInt();
+		}
+		
+		
+		int sumE=0;
+		int sumO=0;
+		
+		for(int i=0;i<n;i++){
+		    
+		    if(i%2==0){
+		        
+		        sumE = sumE+a[i];
+		    }else{
+		        
+		        sumO = sumO+a[i];
+		    }
+		}
+		
+		
+		int res = sumE-sumO;
+		
+		System.out.println(res);
+
+	}
+}
+--------------------------------------------
+
+
+Example 1:
+
+Input: nums = [1,3,5,7]
+
+Output: -4
+
+Explanation:
+
+Elements at even indices are nums[0] = 1 and nums[2] = 5 because 0 and 2 are even numbers.
+Elements at odd indices are nums[1] = 3 and nums[3] = 7 because 1 and 3 are odd numbers.
+The alternating sum is nums[0] - nums[1] + nums[2] - nums[3] = 1 - 3 + 5 - 7 = -4.
+Example 2:
+
+Input: nums = [100]
+
+Output: 100
+
+Explanation:
+
+The only element at even indices is nums[0] = 100 because 0 is an even number.
+There are no elements on odd indices.
+The alternating sum is nums[0] = 100.
