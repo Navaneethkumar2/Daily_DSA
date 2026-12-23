@@ -1,0 +1,126 @@
+
+LongestSubstringWithoutRepeatingCharacters:
+
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    
+    public static void LongestSubstringWithoutRepeatingCharacters(String s){
+        
+        
+        int len = s.length();
+        
+        char[] ch = s.toCharArray();
+        
+        String res="";
+        
+        int start=0;
+        
+        int end=0;
+        int win=0;
+        
+        int mx = Integer.MIN_VALUE;
+        
+        while(end<len){
+            
+            
+            char x = ch[end];
+            
+            int index= res.indexOf(x);
+            if(index ==-1){
+                
+                 res= res+x;
+                
+                win = res.length();
+                System.out.println(res+" "+end);
+                
+                mx = Math.max(mx,win);
+                
+            }else{
+                
+                res = res.substring(index+1)+x;
+                System.out.println(res);
+                
+            }
+            //mx= Math.max(mx,win);
+            
+            end++;
+            
+            
+        }
+        
+        System.out.println(mx);
+        
+    }
+    
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		 Scanner sc = new Scanner(System.in);
+		 
+		 String s = sc.nextLine();     
+		 
+		 LongestSubstringWithoutRepeatingCharacters(s);
+		 
+		 
+
+	}
+}
+
+
+
+------------------------------------
+
+
+Example 1:
+
+Input: s = "abcabcbb"
+Output: 3
+Explanation: The answer is "abc", with the length of 3. Note that "bca" and "cab" are also correct answers.
+Example 2:
+
+Input: s = "bbbbb"
+Output: 1
+Explanation: The answer is "b", with the length of 1.
+Example 3:
+
+Input: s = "pwwkew"
+Output: 3
+Explanation: The answer is "wke", with the length of 3.
+Notice that the answer must be a substring, "pwke" is a subsequence and not a substring.
+ ---------------------------------------------------------------------------------------------------------
+
+ Method of Approach(to under thelogic substring index):
+
+ import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		
+		
+		String s="navaneeth";
+		
+		System.out.println(s.substring(0,3));
+		
+		String res ="e";
+		
+		char[] ch = res.toCharArray();
+		
+		//int index = res.indexOf()
+		
+		for(char c:ch){
+		 int index = res.indexOf(c);
+		 
+		 System.out.println(res.substring(index+1)+"p");
+		}
+	}
+}
+
