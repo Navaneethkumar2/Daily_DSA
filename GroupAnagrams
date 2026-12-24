@@ -1,0 +1,117 @@
+GroupAnagrams:
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    
+    
+    public static void GroupAnagrams(ArrayList<String>li){
+        
+        int sz = li.size();
+        
+        ArrayList<String> res = new ArrayList<>();
+        
+         //Map<String,Integer> mp = new TreeMap<>();
+         
+         HashMap<String,Integer> mp = new HashMap<>();
+
+        
+        
+        for(String x:li){
+            
+            char[] ch = x.toCharArray();
+            
+            Arrays.sort(ch);
+            String out = new String(ch);
+            res.add(out);
+            mp.put(out,mp.getOrDefault(out,0)+1);
+
+            
+            
+        }
+        
+        PriorityQueue<String> pq = new PriorityQueue<>((a,b)-> mp.get(a)-mp.get(b));
+        
+        pq.addAll(mp.keySet());
+        
+        while(!pq.isEmpty()){
+            
+            String key = pq.poll();
+            
+            System.out.println(key +" "+mp.get(key));
+            
+            
+        }
+        
+        
+        
+        // for(String x:mp.keySet()){
+            
+        //     System.out.println(x+" "+mp.get(x));
+        // }
+        
+        // System.out.println(res);
+        
+        
+        
+        
+    }
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	    
+	    
+	    
+	    Scanner sc = new Scanner(System.in);
+	    
+	    ArrayList<String> li = new ArrayList<>();
+	    
+	    
+	    while(sc.hasNext()){
+	        
+	       	    String s = sc.next();
+                li.add(s);
+	        
+	        
+	    }
+	    
+	    GroupAnagrams(li);
+	    
+	   // for(String x:li){
+	        
+	   //     System.out.println(x);
+	   // }
+	    
+
+	    
+	    
+
+	}
+}
+-----------------------------------------------------------
+
+Example 1:
+
+Input: strs = ["eat","tea","tan","ate","nat","bat"]
+
+Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+
+Explanation:
+
+There is no string in strs that can be rearranged to form "bat".
+The strings "nat" and "tan" are anagrams as they can be rearranged to form each other.
+The strings "ate", "eat", and "tea" are anagrams as they can be rearranged to form each other.
+Example 2:
+
+Input: strs = [""]
+
+Output: [[""]]
+
+Example 3:
+
+Input: strs = ["a"]
+
+Output: [["a"]]
