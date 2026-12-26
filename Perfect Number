@@ -1,0 +1,29 @@
+Perfect Number:
+
+class Solution {
+    public boolean checkPerfectNumber(int num) {
+         
+        int sum=0;
+         for(int i=1;i<num;i++){
+            if(num%i==0){
+                sum= sum+i;
+            }
+         }
+
+         System.out.println(sum);
+
+         if(sum==num) return true;
+         return false;
+
+
+    }
+}
+-----------------------------
+
+
+First few perfect numbers
+
+• 6 (1 + 2 + 3)
+• 28 (1 + 2 + 4 + 7 + 14)
+
+if divisor of sum == given num return true or else false;
