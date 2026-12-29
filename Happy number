@@ -1,1 +1,64 @@
 happy number:
+
+class Solution {
+    public boolean isHappy(int n) {
+
+        String str = "";
+        str = Integer.toString(n);
+
+        char[] ch = str.toCharArray();
+
+        int sum = 0;
+        int val = Integer.parseInt(str);
+
+        String sm = "";
+
+        while (val > 4) {
+
+            sum = 0;
+            sm = "";
+            //System.out.println(sum + "><???" + sm);
+            for (char c : ch) {
+
+                if (Character.isDigit(c)) {
+                    int x = c - '0';
+
+                    System.out.println(x);
+
+                    sum = sum + x * x;
+                }
+
+            }
+           // System.out.println(sum + "<>");
+
+            val = sum;
+            sm = sm + sum;
+            //System.out.println(sm + "$$");
+            char[] kl = sm.toCharArray();
+            ch = kl;
+
+        }
+
+        if (val == 1)
+            return true;
+        return false;
+
+    }
+}
+
+
+---------------------------------------
+
+Example 1:
+
+Input: n = 19
+Output: true
+Explanation:
+12 + 92 = 82
+82 + 22 = 68
+62 + 82 = 100
+12 + 02 + 02 = 1
+Example 2:
+
+Input: n = 2
+Output: false
