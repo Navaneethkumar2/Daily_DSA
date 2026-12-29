@@ -1,1 +1,61 @@
 Strong Number:
+
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+    
+    public static int Factorial(int n){
+        
+        
+        if(n==0){
+            return 1;
+        }
+        
+        
+       return n*Factorial(n-1);
+        
+        
+    }
+    
+	public static void main (String[] args) throws java.lang.Exception
+	{
+	   
+	   Scanner sc = new Scanner(System.in);
+	   int n = sc.nextInt();
+	   
+	   int z=n;
+	   int sum=0;
+	   
+	   while(n!=0){
+	       
+	       int rem = n%10;
+	       int res =Factorial(rem);
+	       sum = sum+res;
+	       n =n/10;
+	       
+	   }
+	   
+	   
+	   if(z==sum){
+	       System.out.println("true");
+	   }else{
+	       System.out.println("false");
+	   }
+	   
+	   //int res =Factorial(n);
+	   
+	  // System.out.println(res);
+
+	}
+}
+
+-------------------------------------------
+
+Input: 145
+Output: true
+Explanation: The sum of the factorials of its digits is: 1! + 4! + 5! = 1 + 24 + 120 = 145.
+Since the sum equals the original number, 145 is a Strong Number.
